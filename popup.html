@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Partner Data Exporter</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <img class="mark" src="icons/icon48.png" width="42" height="42" alt="">
+        <div>
+          <h1>Partner Data Exporter</h1>
+          <p class="subtitle">Choose exactly what to export</p>
+        </div>
+      </header>
+
+      <section id="wrong-page" class="notice error" hidden>
+        Open your signed-in Zomato Partner dashboard, then click this extension again.
+      </section>
+
+      <section class="license-panel" aria-live="polite">
+        <div class="license-head">
+          <div>
+            <span class="eyebrow">CURRENT PLAN</span>
+            <strong id="plan-name">Checking license…</strong>
+          </div>
+          <span id="plan-status" class="plan-badge">Checking</span>
+        </div>
+        <p id="plan-details">Securely checking this installation with the licensing server.</p>
+        <div id="activation-row" class="activation-row" hidden>
+          <input id="license-key" type="text" autocomplete="off" spellcheck="false" maxlength="80" pattern="[A-Za-z0-9-]+" placeholder="PDE-XXXX-XXXX-XXXX-XXXX">
+          <button id="activate-license" type="button" class="compact primary">Activate</button>
+        </div>
+        <div class="license-actions">
+          <button id="upgrade-plan" type="button" class="link-button" hidden>View Indian plans</button>
+          <button id="manage-plan" type="button" class="link-button" hidden>Manage plan</button>
+          <button id="deactivate-license" type="button" class="link-button danger-link" hidden>Deactivate device</button>
+          <button id="cancel-plan" type="button" class="link-button danger-link" hidden>Cancel renewal</button>
+        </div>
+        <p id="license-message" class="license-message"></p>
+      </section>
+
+      <form id="export-form">
+        <div class="field">
+          <label for="restaurant-id">Restaurant / Partner ID</label>
+          <input id="restaurant-id" name="restaurantId" inputmode="numeric" pattern="[0-9]+" maxlength="20" autocomplete="off" required>
+        </div>
+
+        <div class="date-grid">
+          <div class="field">
+            <label for="date-from">From</label>
+            <input id="date-from" name="dateFrom" type="date" required>
+          </div>
+          <div class="field">
+            <label for="date-to">To</label>
+            <input id="date-to" name="dateTo" type="date" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="format">File format</label>
+          <select id="format" name="format">
+            <option value="both">CSV + JSON (recommended)</option>
+            <option value="csv">CSV only</option>
+            <option value="json">JSON only</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>Data to export</legend>
+          <div class="select-tools">
+            <button type="button" id="select-all" class="link-button">Select all</button>
+            <button type="button" id="clear-all" class="link-button">Clear</button>
+          </div>
+
+          <label class="choice important">
+            <input type="checkbox" name="module" value="order_items" checked>
+            <span><strong>Exact order-level items</strong><small>Order ID → item → variant/add-ons → quantity. Slow for large ranges.</small></span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="module" value="official_reports">
+            <span><strong>Official business reports</strong><small>All report types authorized for the outlet, split into accepted date windows.</small></span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="module" value="reviews">
+            <span><strong>Ratings and reviews</strong><small>Submitted reviews plus rating summary; missing reviews are not invented.</small></span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="module" value="ads">
+            <span><strong>Advertising performance</strong><small>Authorized campaign metrics and daily trend coverage.</small></span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="module" value="menu">
+            <span><strong>Menu catalogue and add-ons</strong><small>Current catalogue snapshot; the date range does not apply.</small></span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="module" value="settlements">
+            <span><strong>Settlement and payout breakup</strong><small>Payout cycles plus every accessible payout detail.</small></span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="module" value="finance_transactions">
+            <span><strong>Additions, deductions, fees and taxes</strong><small>Uses the finance filters authorized and returned for the signed-in account.</small></span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="module" value="invoices">
+            <span><strong>Tax, commission and invoice records</strong><small>Invoice metadata and accessible invoice documents.</small></span>
+          </label>
+        </fieldset>
+
+        <label class="consent">
+          <input id="consent" type="checkbox" required>
+          <span>I am authorized to export this outlet’s data. The extension uses my current Zomato session, processes data locally, and saves files to my device.</span>
+        </label>
+
+        <div class="actions">
+          <button id="start" class="primary" type="submit">Start selected export</button>
+          <button id="cancel" class="secondary" type="button" hidden>Stop export</button>
+        </div>
+      </form>
+
+      <section class="progress" aria-live="polite">
+        <div class="progress-head"><strong id="state-title">Ready</strong><span id="state-count"></span></div>
+        <div class="bar"><i id="bar-fill"></i></div>
+        <p id="state-message">Keep the Zomato tab open while an export is running.</p>
+      </section>
+
+      <footer>Independent tool; not affiliated with or endorsed by Zomato.</footer>
+    </main>
+  <script src="core.js"></script>
+  <script src="license-config.js"></script>
+  <script src="popup.js"></script>
+  </body>
+</html>

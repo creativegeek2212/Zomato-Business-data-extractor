@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Partner Data Exporter for Zomato",
+  "short_name": "Partner Exporter",
+  "version": "1.2.2",
+  "version_name": "1.2.2 Licensing Reliability",
+  "description": "Export selected Zomato Partner reports and records for a date range from your signed-in outlet.",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://www.zomato.com/*",
+    "https://api.zomato.com/*",
+    "https://partner-exporter-license-api.fooddataextractor.workers.dev/*"
+  ],
+  "action": {
+    "default_title": "Partner Data Exporter",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; connect-src 'self' https://partner-exporter-license-api.fooddataextractor.workers.dev; img-src 'self'; style-src 'self'"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.zomato.com/partners/onlineordering*"
+      ],
+      "js": [
+        "core.js",
+        "zip.js",
+        "injected.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.zomato.com/partners/onlineordering*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
